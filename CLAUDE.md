@@ -26,36 +26,19 @@ Oggi contiene solo la **landing page** usata a We Make Future 2025 (Stand B14).
 - Branch di lavoro `claude/*`; niente push su `main` né deploy senza ok esplicito (vedi "Snodi umani").
 - Commit piccoli e descrittivi (stile in `.claude/rules/common/git-workflow.md`).
 
-## Organizzazione ad agenti (bozza, da definire in plan mode)
-Due reparti, ognuno con un capo reparto (modello forte) che coordina sotto-agenti (modello più leggero).
-Gli agenti eseguono; **le decisioni negli snodi restano a Francisco ("Tu") e Chiara.**
+## Organizzazione ad agenti
+CertiMed lavora con due reparti di agenti; le decisioni negli snodi restano a Francisco (prodotto e numeri) e Chiara (clienti e mercato).
+- **Reparto tech** → repo `certimed-mvp` (skill `tech-lead` e ruoli PO, Architetto, Developer, Tester).
+- **Reparto growth** → repo `certimed-website` (Head of Growth, Lead Researcher, Content & SEO, Outreach, Customer Success).
 
-**Workflow tecnico (#tech):** Richiesta → Product Owner → Architetto → Developer → Tester → *ok di Francisco* → Deploy (novità annunciate a #growth). Se il Tester trova un bug si torna al Developer.
+Questo repo è solo la landing dell'evento ed è **pubblico**: niente lead, contatti, bozze di outreach o dati interni qui.
 
-**Workflow commerciale (#growth):** Head of Growth (piano settimanale) → Lead Researcher → Content & SEO → Outreach (bozze) → *ok e invio di Chiara* → Demo (Chiara o Francisco) → Customer Success (onboarding, feedback al PO).
+Strumenti installati per lavorare sulla pagina (`.claude/`):
+- agenti `seo-specialist`, `a11y-architect`, `code-reviewer`;
+- skill `seo`, `browser-qa` (controllo visivo e accessibilità prima di pubblicare);
+- regole generali in `.claude/rules/common/` e per il web in `.claude/rules/web/`.
 
-### Snodi umani
-- **Francisco — prodotto e numeri:** ok ai rilasci in produzione, budget e costi agenti, prezzi e contratti, privacy/GDPR del software, accessi a GitHub e tool.
-- **Chiara — clienti e mercato:** demo e chiamate, ok a post e campagne, invio messaggi LinkedIn/email, rapporti con studi e fornitori, voce del brand.
-- Nessun agente invia messaggi a terzi, pubblica contenuti o fa deploy in autonomia.
-
-### Mappa ruolo → strumenti già installati (`.claude/`)
-| Ruolo | Agenti | Skill |
-|---|---|---|
-| Product Owner | `planner` | `product-lens` |
-| Architetto | `architect`, `security-reviewer` | `security-review`, `healthcare-phi-compliance` |
-| Developer | `tdd-guide`, `code-reviewer`, `a11y-architect` | `verification-loop`, `certimed-design` |
-| Tester | `e2e-runner` | `e2e-testing`, `browser-qa` |
-| Compliance (trasversale) | `healthcare-reviewer` | `healthcare-phi-compliance` |
-| Head of Growth | `marketing-agent` | `marketing-campaign`, `market-research` |
-| Lead Researcher | — | `lead-intelligence`, `market-research` |
-| Content & SEO | `seo-specialist` | `seo`, `article-writing`, `content-engine`, `brand-voice` |
-| Outreach | — | `lead-intelligence` (outreach-drafter), `brand-voice` |
-
-Regole generali in `.claude/rules/common/` e per il web in `.claude/rules/web/` (caricate in automatico).
+Ogni modifica pubblicata va su un branch `claude/*`; il merge su `main` (= deploy Vercel) lo decide Francisco, i testi verso i clienti li approva Chiara.
 
 ## Provenienza di `.claude/`
-Agenti, skill e regole sono una selezione da [everything-claude-code](https://github.com/affaan-m/everything-claude-code)
-(commit `4adeee6`, licenza MIT in `.claude/ECC-LICENSE`). Importati solo file markdown: nessun hook, script o installer.
-Sono generici e in inglese, pensati per stack diversi (Next.js, Supabase, HIPAA USA): vanno adattati a CertiMed
-(GDPR/normativa italiana, sito statico) prima di usarli come ruoli definitivi. Non modificarli alla cieca: se li adatti, annotalo qui.
+Selezione da [everything-claude-code](https://github.com/affaan-m/everything-claude-code) (commit `4adeee6`, licenza MIT in `.claude/ECC-LICENSE`). Solo file markdown: nessun hook, script o installer. Gli strumenti tech e growth sono stati spostati nei repo dei reparti.
